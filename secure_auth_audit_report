@@ -1,0 +1,246 @@
+# Secure Authentication Audit Report
+
+## Project Information
+
+**Application:** Sample Web Application Authentication System
+**Audit Type:** Authentication Security Audit
+**Auditor:** Harshit Verma
+**Assessment Date:** DD/MM/YYYY
+
+---
+
+# 1. Executive Summary
+
+A security audit of the authentication system was conducted to identify weaknesses that could impact user account security and session management.
+
+The assessment focused on login functionality, password policies, account recovery mechanisms, user enumeration, session handling, and authentication-related security controls.
+
+Several weaknesses were identified that could increase the risk of unauthorized account access. Recommendations have been provided to improve the overall security posture of the authentication system.
+
+---
+
+# 2. Scope
+
+The following authentication components were assessed:
+
+* User Registration
+* User Login
+* Password Policy
+* Password Reset Functionality
+* Session Management
+* Logout Functionality
+* User Enumeration Protection
+
+---
+
+# 3. Methodology
+
+The assessment was performed using a combination of manual testing and security analysis.
+
+### Tools Used
+
+* Burp Suite Community Edition
+* Firefox Developer Tools
+* OWASP Testing Methodology
+
+### Testing Process
+
+1. Authentication Flow Analysis
+2. Password Policy Evaluation
+3. Brute Force Resistance Testing
+4. Session Security Review
+5. Password Reset Security Testing
+6. User Enumeration Testing
+7. Documentation and Reporting
+
+---
+
+# 4. Findings
+
+## Finding 1: Weak Password Policy
+
+### Severity
+
+Medium
+
+### Description
+
+The application accepts weak passwords that do not meet modern security standards.
+
+### Evidence
+
+A user account was successfully created using the password:
+
+123456
+
+[Screenshot: Weak Password Accepted]
+
+### Impact
+
+Weak passwords increase the likelihood of successful brute-force and credential-stuffing attacks.
+
+### Recommendation
+
+* Enforce a minimum password length of 12 characters.
+* Require a combination of uppercase, lowercase, numbers, and special characters.
+* Block commonly used passwords.
+
+---
+
+## Finding 2: Missing Account Lockout Protection
+
+### Severity
+
+Medium
+
+### Description
+
+The login system allows unlimited authentication attempts without implementing rate limiting or temporary account lockout.
+
+### Evidence
+
+Multiple failed login attempts were submitted without any restriction.
+
+[Screenshot: Multiple Failed Login Attempts]
+
+### Impact
+
+Attackers can perform brute-force attacks against user accounts.
+
+### Recommendation
+
+* Implement account lockout after repeated failures.
+* Apply rate limiting.
+* Introduce CAPTCHA after excessive attempts.
+
+---
+
+## Finding 3: User Enumeration
+
+### Severity
+
+Low
+
+### Description
+
+The application returns different error messages for valid and invalid usernames.
+
+### Evidence
+
+Valid Username:
+
+"Incorrect Password"
+
+Invalid Username:
+
+"User Not Found"
+
+[Screenshot: User Enumeration Evidence]
+
+### Impact
+
+Attackers can identify valid user accounts before conducting password attacks.
+
+### Recommendation
+
+Display a generic message such as:
+
+"Invalid username or password."
+
+---
+
+## Finding 4: Insecure Session Management
+
+### Severity
+
+Medium
+
+### Description
+
+Session cookies were observed without recommended security attributes.
+
+### Evidence
+
+Cookie inspection revealed missing security flags.
+
+[Screenshot: Session Cookie Configuration]
+
+### Impact
+
+Session hijacking risk may increase if cookies are exposed through browser-based attacks.
+
+### Recommendation
+
+Configure cookies with:
+
+* HttpOnly
+* Secure
+* SameSite
+
+attributes.
+
+---
+
+## Finding 5: Password Reset Security Review
+
+### Severity
+
+Low
+
+### Description
+
+Password reset tokens remain valid for an extended period.
+
+### Evidence
+
+Password reset links remained functional beyond the expected expiration window.
+
+[Screenshot: Password Reset Token Test]
+
+### Impact
+
+Extended token validity increases the risk of unauthorized password resets.
+
+### Recommendation
+
+* Expire reset tokens within 15–30 minutes.
+* Invalidate tokens after use.
+
+---
+
+# 5. Risk Summary
+
+| Finding                     | Severity |
+| --------------------------- | -------- |
+| Weak Password Policy        | Medium   |
+| Missing Account Lockout     | Medium   |
+| User Enumeration            | Low      |
+| Insecure Session Management | Medium   |
+| Password Reset Token Issues | Low      |
+
+---
+
+# 6. Recommendations Summary
+
+### Immediate Actions
+
+* Implement stronger password requirements.
+* Enable rate limiting and account lockout.
+* Standardize authentication error messages.
+* Harden session cookie settings.
+
+### Long-Term Improvements
+
+* Implement Multi-Factor Authentication (MFA).
+* Conduct periodic authentication security reviews.
+* Monitor authentication-related logs for suspicious activity.
+
+---
+
+# 7. Conclusion
+
+The authentication system demonstrates core functionality but contains several weaknesses that could be leveraged by attackers to compromise user accounts.
+
+Addressing the identified findings will significantly improve authentication security and reduce the risk of unauthorized access.
+
+Overall Risk Rating: Medium
